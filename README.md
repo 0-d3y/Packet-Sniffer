@@ -1,46 +1,46 @@
-![logo](https://raw.githubusercontent.com/0-d3y/Packet-Sniffer/main/Picsart_24-07-08_21-39-35-013.png)
-# Packet Sniffer
+# Packet-Sniffer
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Python](https://img.shields.io/badge/python-3.6%2B-blue.svg)](https://www.python.org/downloads/release)
-[![GitHub issues](https://img.shields.io/github/issues/0-d3y/Packet-Sniffer)](https://github.com/0-d3y/Packet-Sniffer/issues)
-[![GitHub stars](https://img.shields.io/github/stars/0-d3y/Packet-Sniffer)](https://github.com/0-d3y/Packet-Sniffer/stargazers)
+Open-source Python network packet sniffer and protocol telemetry CLI by **S4Tech (`@0-d3y`)**, powered by `Scapy`.
 
+> **Disclaimer:** For authorized network diagnostics, troubleshooting, and educational security research only.
 
-## Dev: @i_0d3y
+## Features (v2.0.0)
 
-Packet Sniffer is a simple and open-source tool for sniffing network packets and displaying their details in a well-formatted and colored manner. The tool is developed using the `Scapy` library for packet sniffing and `pyfiglet` and `termcolor` libraries for enhancing the user interface with a logo display and text coloring.
+- **BPF Filtering** — Capture targeted traffic (`-f "tcp port 443"`, `-f "icmp"`, etc.).
+- **Interface & Count Controls** — Select specific NICs (`-i eth0`) and bounded capture sizes (`-c 100`).
+- **PCAP Export** — Save captured traffic (`-o capture.pcap`) for offline analysis in Wireshark.
+- **Live Protocol Summary** — Displays packet breakdown by protocol (`DNS`, `TCP`, `UDP`, `ICMP`, `ARP`) upon exit.
+- **Unit Tested & CI Verified** — Automated test suite on GitHub Actions.
 
-## Requirements
-
-Before you can use this tool, you need to install the following dependencies:
-
-1. Python 3
-2. The following Python libraries:
-    - scapy
-    - pyfiglet
-    - termcolor
-
-You can install the dependencies using pip:
-
-```bash
-pip install scapy pyfiglet termcolor
-```
-### Usage
-To use the Packet Sniffer tool, follow these steps:
-
-Ensure you have installed the above requirements.
+## Quick Start
 
 ```bash
 git clone https://github.com/0-d3y/Packet-Sniffer.git
 cd Packet-Sniffer
-python main.py
+pip install -r requirements.txt
 ```
 
-You will see the Packet Sniffer logo displayed in a beautiful, colored format, and the tool will start sniffing packets and displaying their details. To stop sniffing packets, press Ctrl+C.
+## Usage
 
-### Notes
-You may need to run the tool with administrator privileges on some systems to ensure the ability to sniff packets.
-The tool is designed for educational and experimental purposes. It is advised not to use it on unauthorized networks.
-Contribution
-Contributions to improve the tool are welcome. You can submit pull requests or open issues on the project's GitHub repository.
+```bash
+# Capture 50 TCP packets on eth0
+sudo python main.py -i eth0 -f "tcp" -c 50
+
+# Capture HTTPS traffic and save to PCAP for Wireshark
+sudo python main.py -f "tcp port 443" -c 100 -o https.pcap
+```
+
+## Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Author
+
+- **SaMi (`@0-d3y`)** — S4Tech
+- Telegram: [@ye_7q](https://t.me/ye_7q) · Instagram: [@ye.rip](https://www.instagram.com/ye.rip)
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
