@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.pcap
+*.pcapng
+.venv/
+venv/
+.pytest_cache/
